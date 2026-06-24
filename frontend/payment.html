@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SASU Payments</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.payment-container{
+    width:90%;
+    max-width:900px;
+    margin:40px auto;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    margin-bottom:20px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.card h1,
+.card h2{
+    color:#2874f0;
+    margin-bottom:15px;
+}
+
+.payment-option{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    margin-bottom:10px;
+    cursor:pointer;
+}
+
+.payment-option:hover{
+    background:#f1f3f6;
+}
+
+input,
+select{
+    width:100%;
+    padding:12px;
+    margin-top:8px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.pay-btn{
+    width:100%;
+    padding:14px;
+    background:#2874f0;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:15px;
+}
+
+.pay-btn:hover{
+    background:#1457c5;
+}
+
+.success{
+    display:none;
+    margin-top:20px;
+    background:#d4edda;
+    color:#155724;
+    padding:15px;
+    border-radius:8px;
+    text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="payment-container">
+
+<div class="card">
+
+<h1>Payment Options</h1>
+
+<label class="payment-option">
+<input type="radio" name="payment" value="PhonePe">
+naviPay
+</label>
+
+<label class="payment-option">
+<input type="radio" name="payment" value="Google Pay">
+Google Pay
+</label>
+
+<label class="payment-option">
+<input type="radio" name="payment" value="UPI">
+UPI Payment
+</label>
+
+<label class="payment-option">
+<input type="radio" name="payment" value="Credit Card">
+Credit Card
+</label>
+
+<label class="payment-option">
+<input type="radio" name="payment" value="Debit Card">
+Debit Card
+</label>
+
+</div>
+
+<div class="card">
+
+<h2>Payment Details</h2>
+
+<input
+type="text"
+id="customerName"
+placeholder="Enter Name">
+
+<input
+type="text"
+id="paymentInfo"
+placeholder="UPI ID / Card Number">
+
+<select id="paymentType">
+
+<option value="">
+Select Payment Type
+</option>
+
+<option>
+naviPay
+</option>
+
+<option>
+Google Pay
+</option>
+
+<option>
+UPI
+</option>
+
+<option>
+Credit Card
+</option>
+
+<option>
+Debit Card
+</option>
+
+</select>
+
+<button
+class="pay-btn"
+onclick="processPayment()">
+
+Pay Now
+
+</button>
+
+<div
+id="successMessage"
+class="success">
+
+✅ Payment Successful
+
+<br><br>
+
+Thank you for shopping with SASU
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function processPayment(){
+
+let name =
+document.getElementById(
+"customerName"
+).value;
+
+let paymentInfo =
+document.getElementById(
+"paymentInfo"
+).value;
+
+let paymentType =
+document.getElementById(
+"paymentType"
+).value;
+
+if(
+name === "" ||
+paymentInfo === "" ||
+paymentType === ""
+){
+
+alert(
+"Please fill all payment details"
+);
+
+return;
+
+}
+
+document
+.getElementById(
+"successMessage"
+)
+.style.display="block";
+
+localStorage.removeItem("cart");
+
+setTimeout(()=>{
+
+window.location=
+"index.html";
+
+},3000);
+
+}
+
+</script>
+
+</body>
+</html>

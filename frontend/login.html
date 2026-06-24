@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SASU Login</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.login-container{
+    width:400px;
+    max-width:90%;
+    margin:80px auto;
+    background:#fff;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.2);
+}
+
+.login-container h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+.input-group input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.login-btn{
+    width:100%;
+    padding:12px;
+    background:#2874f0;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.login-btn:hover{
+    background:#1f5cc4;
+}
+
+.register-link{
+    text-align:center;
+    margin-top:20px;
+}
+
+.register-link a{
+    color:#2874f0;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.demo-box{
+    margin-top:20px;
+    background:#f1f3f6;
+    padding:10px;
+    border-radius:5px;
+}
+
+.demo-box p{
+    margin:5px 0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <h2>SASU Login</h2>
+    
+
+    <div class="input-group">
+        <label>Username</label>
+        <input
+        type="text"
+        id="username"
+        placeholder="Enter Username">
+    </div>
+
+    <div class="input-group">
+        <label>Password</label>
+        <input
+        type="password"
+        id="password"
+        placeholder="Enter Password">
+    </div>
+
+    <button
+    class="login-btn"
+    onclick="loginUser()">
+        Login
+    </button>
+
+    <div class="register-link">
+        New Account?
+        <a href="register.html">
+            Create Account
+        </a>
+    </div>
+
+
+
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+
+document
+.getElementById("loginForm")
+.addEventListener("submit",
+
+async function(e){
+
+e.preventDefault();
+
+const email =
+document.getElementById(
+"email"
+).value;
+
+const password =
+document.getElementById(
+"password"
+).value;
+
+loginUser(
+email,
+password
+);
+
+});
+
+</script>
+</body>
+</html>

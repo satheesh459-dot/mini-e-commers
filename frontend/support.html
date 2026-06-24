@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SASU Support</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.support-container{
+    width:90%;
+    max-width:1000px;
+    margin:40px auto;
+}
+
+.support-card{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom:20px;
+}
+
+.support-card h1,
+.support-card h2{
+    color:#2874f0;
+    margin-bottom:15px;
+}
+
+.support-card p{
+    line-height:1.8;
+    color:#444;
+}
+
+.contact-box{
+    margin-top:20px;
+}
+
+.contact-item{
+    margin-bottom:12px;
+    font-size:16px;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+textarea{
+    min-height:150px;
+    resize:vertical;
+}
+
+.send-btn{
+    width:100%;
+    padding:14px;
+    background:#2874f0;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:16px;
+    margin-top:15px;
+}
+
+.send-btn:hover{
+    background:#1457c5;
+}
+
+.success-msg{
+    display:none;
+    margin-top:15px;
+    background:#d4edda;
+    color:#155724;
+    padding:15px;
+    border-radius:8px;
+    text-align:center;
+}
+
+.quick-links{
+    margin-top:20px;
+}
+
+.quick-links a{
+    text-decoration:none;
+    color:#2874f0;
+    font-weight:bold;
+    margin-right:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="support-container">
+
+<div class="support-card">
+
+<h1>24/7 Customer Support</h1>
+
+<p>
+
+SASU வாடிக்கையாளர் ஆதரவு குழு
+24 மணி நேரமும், வாரத்தின் 7 நாட்களும்
+உங்களுக்கு உதவ தயாராக உள்ளது.
+
+ஆர்டர், பேமென்ட், டெலிவரி,
+ரிட்டர்ன் அல்லது பிற பிரச்சனைகள்
+தொடர்பாக எங்களை தொடர்பு கொள்ளலாம்.
+
+</p>
+
+</div>
+
+<div class="support-card">
+
+<h2>Contact Information</h2>
+
+<div class="contact-box">
+
+<div class="contact-item">
+📧 Email:
+support@sasu.com
+</div>
+
+<div class="contact-item">
+📱 Mobile:
++91 9876543210
+</div>
+
+<div class="contact-item">
+💬 WhatsApp:
++91 9876543210
+</div>
+
+<div class="contact-item">
+🕒 Support Time:
+24 Hours / 7 Days
+</div>
+
+</div>
+
+</div>
+
+<div class="support-card">
+
+<h2>Send Your Message</h2>
+
+<input
+type="text"
+id="name"
+placeholder="Enter Your Name">
+
+<input
+type="email"
+id="email"
+placeholder="Enter Your Email">
+
+<textarea
+id="message"
+placeholder="Type Your Message Here">
+</textarea>
+
+<button onclick="submitSupport()">
+Send Message
+</button>
+
+
+<div
+id="successMessage"
+class="success-msg">
+
+✅ Message Sent Successfully
+
+</div>
+
+</div>
+
+<div class="support-card">
+
+<h2>Quick Links</h2>
+
+<div class="quick-links">
+
+<a href="index.html">
+Home
+</a>
+
+<a href="about.html">
+About SASU
+</a>
+
+<a href="story.html">
+SASU Story
+</a>
+
+<a href="corporate.html">
+Corporate Info
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function sendMessage(){
+
+let name =
+document.getElementById(
+"name"
+).value;
+
+let email =
+document.getElementById(
+"email"
+).value;
+
+let message =
+document.getElementById(
+"message"
+).value;
+
+if(
+name === "" ||
+email === "" ||
+message === ""
+){
+
+alert(
+"Please fill all fields"
+);
+
+return;
+
+}
+
+document
+.getElementById(
+"successMessage"
+)
+.style.display="block";
+
+document
+.getElementById("name")
+.value="";
+
+document
+.getElementById("email")
+.value="";
+
+document
+.getElementById("message")
+.value="";
+
+}
+
+</script>
+
+</body>
+</html>

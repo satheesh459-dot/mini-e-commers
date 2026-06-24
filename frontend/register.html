@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SASU Register</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.register-container{
+    width:450px;
+    max-width:95%;
+    margin:50px auto;
+    background:#fff;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.2);
+}
+
+.register-container h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+.input-group input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.register-btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#2874f0;
+    color:white;
+    font-size:16px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.register-btn:hover{
+    background:#1f5fd1;
+}
+
+.login-link{
+    text-align:center;
+    margin-top:20px;
+}
+
+.login-link a{
+    text-decoration:none;
+    color:#2874f0;
+    font-weight:bold;
+}
+
+.success-box{
+    margin-top:15px;
+    text-align:center;
+    color:green;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="register-container">
+
+    <h2>Create SASU Account</h2>
+
+    <div class="input-group">
+        <label>Full Name</label>
+        <input
+        type="text"
+        id="name"
+        placeholder="Enter Full Name">
+    </div>
+
+    <div class="input-group">
+        <label>Email</label>
+        <input
+        type="email"
+        id="email"
+        placeholder="Enter Email">
+    </div>
+
+    <div class="input-group">
+        <label>Mobile Number</label>
+        <input
+        type="tel"
+        id="mobile"
+        placeholder="Enter Mobile Number">
+    </div>
+
+    <div class="input-group">
+        <label>Password</label>
+        <input
+        type="password"
+        id="password"
+        placeholder="Create Password">
+    </div>
+
+    <div class="input-group">
+        <label>Confirm Password</label>
+        <input
+        type="password"
+        id="confirmPassword"
+        placeholder="Confirm Password">
+    </div>
+
+    <button
+    class="register-btn"
+    onclick="registerUser()">
+        Create Account
+    </button>
+
+    <div
+    id="successMessage"
+    class="success-box">
+    </div>
+
+    <div class="login-link">
+
+        Already have an account?
+
+        <a href="login.html">
+            Login Here
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+function registerUser(){
+
+    let name =
+    document.getElementById("name").value;
+
+    let email =
+    document.getElementById("email").value;
+
+    let mobile =
+    document.getElementById("mobile").value;
+
+    let password =
+    document.getElementById("password").value;
+
+    let confirmPassword =
+    document.getElementById("confirmPassword").value;
+
+    if(
+        name === "" ||
+        email === "" ||
+        mobile === "" ||
+        password === "" ||
+        confirmPassword === ""
+    ){
+        alert("Please fill all fields");
+        return;
+    }
+
+    if(password !== confirmPassword){
+
+        alert(
+        "Passwords do not match"
+        );
+
+        return;
+    }
+
+    let user = {
+
+        name:name,
+        email:email,
+        mobile:mobile,
+        password:password
+
+    };
+
+    localStorage.setItem(
+        "sasuUser",
+        JSON.stringify(user)
+    );
+
+    document
+    .getElementById(
+    "successMessage"
+    )
+    .innerHTML =
+    "Account Created Successfully";
+
+    setTimeout(()=>{
+
+        window.location =
+        "login.html";
+
+    },1500);
+
+}
+
+</script>
+
+</body>
+</html>

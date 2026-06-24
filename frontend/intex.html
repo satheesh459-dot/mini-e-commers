@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SASU Shopping</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+<div class="logo">
+<h1>SASU</h1>
+</div>
+
+<div class="search-box">
+<input type="text" id="searchInput"
+placeholder="Search for Products, Brands and More">
+<button onclick="searchProduct()">
+<i class="fa-solid fa-magnifying-glass"></i>
+</button>
+</div>
+
+<div class="header-right">
+
+<a href="login.html" class="login-btn">
+Login
+</a>
+
+<a href="#" class="seller-btn">
+Become a Seller
+</a>
+
+
+<button id="plusBtn">
+SASU Plus
+</button>
+
+<a href="wishlist.html" class="wishlist">
+<i class="fa-solid fa-heart"></i>
+<span id="wishlistCount">0</span>
+</a>
+
+<a href="cart.html" class="cart">
+<i class="fa-solid fa-cart-shopping"></i>
+<span id="cartCount">0</span>
+</a>
+
+</div>
+
+</header>
+
+<!-- CATEGORY BAR -->
+
+<section class="category-bar">
+
+<div class="category" onclick="showCategory('electronics')">
+Electronics
+</div>
+
+<div class="category" onclick="showCategory('tv')">
+TVs & Appliances
+</div>
+
+<div class="category" onclick="showCategory('men')">
+Men
+</div>
+
+<div class="category" onclick="showCategory('women')">
+Women
+</div>
+
+<div class="category" onclick="showCategory('kids')">
+Baby & Kids
+</div>
+
+<div class="category" onclick="showCategory('home')">
+Home & Furniture
+</div>
+
+<div class="category" onclick="showCategory('sports')">
+Sports, Books & More
+</div>
+
+<div class="category"
+onclick="document.getElementById('deals').scrollIntoView();">
+Offer Zone
+</div>
+
+</section>
+
+<!-- BANNER -->
+
+<section class="banner">
+
+<img
+src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1400"
+alt="banner">
+
+</section>
+
+<!-- SASU PLUS -->
+
+<section class="plus-section">
+
+<h2>SASU Plus Benefits</h2>
+
+<div class="plus-cards">
+
+<div class="plus-card">
+Free Delivery
+</div>
+
+<div class="plus-card">
+Exclusive Offers
+</div>
+
+<div class="plus-card">
+Premium Deals
+</div>
+
+<div class="plus-card">
+Priority Support
+</div>
+
+</div>
+
+</section>
+
+<!-- BEST OF ELECTRONICS -->
+
+<section class="products-section">
+
+<div class="section-title">
+
+<h2>Best Of Electronics</h2>
+
+<a href="category.html?electronics">
+View All
+</a>
+
+</div>
+
+<div class="products">
+
+<div class="product-card">
+
+<img
+src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400">
+
+<h3>iQOO Neo</h3>
+
+<p>₹25,000</p>
+
+<button onclick="buyNow(25000)">
+Buy Now
+</button>
+
+<button onclick="addToCart('iQOO Neo',25000)">
+Add To Cart
+</button>
+
+<button onclick="addWishlist('iQOO Neo')">
+❤️
+</button>
+
+</div>
+
+<div class="product-card">
+
+<img
+src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400">
+
+<h3>Gaming Laptop</h3>
+
+<p>₹65,000</p>
+
+<button onclick="buyNow(65000)">
+Buy Now
+</button>
+
+<button onclick="addToCart('Laptop',65000)">
+Add To Cart
+</button>
+
+<button onclick="addWishlist('Laptop')">
+❤️
+</button>
+
+</div>
+
+<div class="product-card">
+
+<img
+src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400">
+
+<h3>Smart Watch</h3>
+
+<p>₹5,000</p>
+
+<button onclick="buyNow(5000)">
+Buy Now
+</button>
+
+<button onclick="addToCart('Watch',5000)">
+Add To Cart
+</button>
+
+<button onclick="addWishlist('Watch')">
+❤️
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- DEALS OF THE DAY -->
+
+<section class="products-section" id="deals">
+
+<div class="section-title">
+
+<h2>Deals Of The Day</h2>
+
+<a href="deals.html">
+View All
+</a>
+
+</div>
+
+<div class="products">
+
+<div class="product-card">
+
+<img
+src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400">
+
+<h3>Headset</h3>
+
+<p>
+<s>₹3000</s>
+₹2700
+</p>
+
+<button onclick="buyNow(2700)">
+Buy Now
+</button>
+
+<button onclick="addToCart('Headset',2700)">
+Add To Cart
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT SASU -->
+
+<section class="about">
+
+<h2>About SASU</h2>
+
+<p>
+SASU என்பது நவீன E-Commerce தளம் ஆகும்.
+பயனர்களுக்கு சிறந்த பொருட்களை சிறந்த
+விலையில் வழங்க உருவாக்கப்பட்டது.
+</p>
+
+<a href="story.html">
+SASU Story
+</a>
+
+|
+
+<a href="corporate.html">
+Corporate Information
+</a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div>
+
+<h3>Payments</h3>
+
+<a href="payments.html">naviPay</a><br>
+<a href="payments.html">Google Pay</a><br>
+
+</div>
+
+<div>
+
+<h3>Follow Us</h3>
+
+<a href="https://instagram.com">
+Instagram
+</a><br>
+
+<a href="https://youtube.com">
+YouTube
+</a><br>
+
+<a href="https://twitter.com">
+Twitter
+</a>
+
+</div>
+
+<div>
+
+<h3>24/7 Support</h3>
+
+<p>
+support@sasu.com
+</p>
+
+<p>
++91 9876543210
+</p>
+
+<a href="support.html">
+Contact Support
+</a>
+
+</div>
+
+</footer>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>

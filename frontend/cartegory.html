@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SASU Categories</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.container{
+    width:95%;
+    margin:auto;
+    padding:20px;
+}
+
+.page-title{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.product-card{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.product-card img{
+    width:100%;
+    height:220px;
+    object-fit:contain;
+}
+
+.product-card h3{
+    margin-top:10px;
+}
+
+.product-card p{
+    margin:10px 0;
+    font-weight:bold;
+}
+
+.product-card button{
+    margin:5px;
+    padding:10px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.buy-btn{
+    background:#fb641b;
+    color:white;
+}
+
+.cart-btn{
+    background:#ff9f00;
+    color:white;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1 class="page-title" id="title">
+Products
+</h1>
+
+<div class="products" id="products">
+
+</div>
+
+</div>
+
+<script>
+
+const productsData = {
+
+electronics:[
+
+{
+name:"iQOO Neo 9",
+price:25000,
+image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"
+},
+
+{
+name:"Gaming Laptop",
+price:65000,
+image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500"
+},
+
+{
+name:"Smart Watch",
+price:5000,
+image:"https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500"
+},
+
+{
+name:"Earbuds",
+price:2000,
+image:"https://images.unsplash.com/photo-1588423771073-b8903fbb85b5?w=500"
+}
+
+],
+
+tv:[
+
+{
+name:"Samsung Smart TV",
+price:35000,
+image:"https://images.unsplash.com/photo-1593784991095-a205069470b6?w=500"
+},
+
+{
+name:"Sony LED TV",
+price:42000,
+image:"https://images.unsplash.com/photo-1461151304267-38535e780c79?w=500"
+}
+
+],
+
+men:[
+
+{
+name:"Men Shirt",
+price:999,
+image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"
+},
+
+{
+name:"Men Jeans",
+price:1499,
+image:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=500"
+}
+
+],
+
+women:[
+
+{
+name:"Women Saree",
+price:1999,
+image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500"
+},
+
+{
+name:"Women Top",
+price:799,
+image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500"
+}
+
+],
+
+kids:[
+
+{
+name:"Kids Dress",
+price:699,
+image:"https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?w=500"
+},
+
+{
+name:"Toy Car",
+price:499,
+image:"https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=500"
+}
+
+],
+
+home:[
+
+{
+name:"Wooden Chair",
+price:2999,
+image:"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=500"
+},
+
+{
+name:"Dining Table",
+price:7999,
+image:"https://images.unsplash.com/photo-1505409628601-edc9af17fda6?w=500"
+}
+
+],
+
+sports:[
+
+{
+name:"Chess Board",
+price:799,
+image:"https://images.unsplash.com/photo-1586165368502-1bad197a6461?w=500"
+},
+
+{
+name:"Sports Book",
+price:499,
+image:"https://images.unsplash.com/photo-1524578271613-d550eacf6090?w=500"
+}
+
+]
+
+};
+
+const params =
+new URLSearchParams(
+window.location.search
+);
+
+const category =
+params.get("category") ||
+"electronics";
+
+document.getElementById(
+"title"
+).innerText =
+category.toUpperCase();
+
+const container =
+document.getElementById(
+"products"
+);
+
+function loadProducts(){
+
+container.innerHTML="";
+
+const products =
+productsData[category] || [];
+
+products.forEach(product=>{
+
+container.innerHTML += `
+
+<div class="product-card">
+
+<img src="${product.image}">
+
+<h3>${product.name}</h3>
+
+<p>₹${product.price}</p>
+
+<button
+class="buy-btn"
+onclick="buyNow(${product.price})">
+
+Buy Now
+
+</button>
+
+<button
+class="cart-btn"
+onclick="addToCart('${product.name}',${product.price})">
+
+Add To Cart
+
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+function addToCart(name,price){
+
+let cart =
+JSON.parse(
+localStorage.getItem("cart")
+) || [];
+
+cart.push({
+name:name,
+price:price
+});
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+alert(
+name + " Added To Cart"
+);
+
+}
+
+function buyNow(price){
+
+let qty =
+prompt(
+"Enter Quantity",
+1
+);
+
+if(!qty) return;
+
+let total =
+price * qty;
+
+alert(
+"Total Amount : ₹"
++ total
+);
+
+}
+
+loadProducts();
+
+</script>
+
+</body>
+</html>
